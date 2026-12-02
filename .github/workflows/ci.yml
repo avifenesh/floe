@@ -9,6 +9,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
 jobs:
   rust:
     name: Rust (workspace)
@@ -28,8 +32,6 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      CARGO_INCREMENTAL: "0"
-      CARGO_PROFILE_DEV_DEBUG: "0"
       FLOE_DATABASE_URL: postgres://postgres:postgres@localhost:5432/adr
       FLOE_DB: postgres
     steps:
