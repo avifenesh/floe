@@ -74,6 +74,9 @@ floe-cost = { path = "crates/floe-cost" }
 floe-probe = { path = "crates/floe-probe" }
 floe-lsp = { path = "crates/floe-lsp" }
 
+[profile.dev]
+debug = "line-tables-only"
+
 [profile.release]
 lto = "thin"
 codegen-units = 1
